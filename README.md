@@ -1,36 +1,59 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Chirag ❤️ Anshu — Chakravarti Vivah 2027
 
-## Getting Started
+An interactive, bilingual (Hindi + English), mobile-first digital wedding invitation inspired by Digambar Jain traditions and the temple architecture of **Shri Kundalpur Bade Baba Siddha Kshetra**.
 
-First, run the development server:
+## Highlights
+
+- **Interactive 3D Velvet Invitation Book** with hinged cover opening, gilded edges, Jain Om lotus medallion, and reduced-motion fallback.
+- **Custom Hand-Painted Couple Illustrations** (`public/images/couple/`) in coordinated apricot-peach Hathkargha Khadi wedding attire.
+- **Pull-to-Reveal Golden Scroll (Save the Date)** supporting mobile touch drag, desktop pointer drag, and accessible tap/keyboard reveal, paired with a timezone-accurate (`Asia/Kolkata`) live countdown and RFC 5545 `.ics` / Google Calendar export.
+- **Personalized Family Experience** via first-visit selector, `localStorage`, and direct URL parameters (`?side=groom`, `?side=bride`, `?side=both`) with built-in scannable SVG QR code generation and downloads.
+- **Chakravarti Vivah Storytelling & Sacred Rituals** including interactive Seven Interconnected Golden Circles for the Seven Pheras.
+- **Swipeable 3D Event Carousel & Expandable Day-by-Day Timeline** with centralized visibility filtering (`COMMON` / `GROOM` / `BRIDE`) and strictly zero dress-code labels or fields.
+- **Venues, Kundalpur Pilgrimage & Groom-Side Travel Route** (`Neemuch → Kota → Damoh → Hatta → Kundalpur → Damoh → Kota → Neemuch`, visible exclusively in the Groom-side experience or when explored under Both Families).
+- **Wedding Gallery with Native `<dialog>` Lightbox** and **Floating Devotional Instrumental Music Player** (locally hosted royalty-free Raag Bhupali instrumental, opt-in only with gentle fade-in).
+- **WhatsApp / Social Open Graph Preview Card** (`/opengraph-image`), custom Jain-motif favicon (`/icon.svg`), and web app manifest (`/manifest.webmanifest`).
+
+## Centralized Editable Configuration
+
+All wedding content can be updated without modifying UI components:
+
+| File | What You Can Edit |
+| --- | --- |
+| `src/config/wedding.ts` | Couple names, sacred greetings, invitation message, dates, locations, couple asset paths, SEO metadata |
+| `src/config/events.ts` | Individual wedding ceremony names, exact timings, venues, visibility (`COMMON` / `GROOM` / `BRIDE`), Google Maps links |
+| `src/config/venues.ts` | Verified street addresses for Hatta, Kundalpur, and Neemuch venues + groom-side travel stops |
+| `src/config/rituals.ts` | Ritual explanations and family-approved wording for each of the Seven Pheras |
+| `src/config/chakravarti.ts` | Bilingual Chakravarti Vivah cultural & spiritual pillars |
+| `src/config/gallery.ts` | Gallery items & real family photographs (place images in `public/images/gallery/`) |
+| `src/config/music.ts` | Local audio file path (`public/audio/jain-instrumental.m4a` or custom `.mp3`), target volume, fade-in duration |
+| `src/config/translations.ts` | Centralized Hindi + English UI labels |
+| `src/config/theme.ts` | Color palette and typography variables |
+
+## Direct Family URLs (for Sharing & Printed QR Codes)
+
+- **Groom's Side (वर पक्ष):** `https://chiraganshu.com/?side=groom`
+- **Bride's Side (वधू पक्ष):** `https://chiraganshu.com/?side=bride`
+- **Both Families (दोनों पक्ष):** `https://chiraganshu.com/?side=both`
+
+## Local Development
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Free Deployment on Vercel (Custom Domain Ready)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. Push this repository to GitHub, GitLab, or Bitbucket.
+2. Import the repository in [Vercel](https://vercel.com/new) (Hobby/Free tier — Next.js App Router is detected automatically).
+3. Optional: set environment variable `NEXT_PUBLIC_SITE_URL=https://chiraganshu.com` once your custom domain is connected so WhatsApp Open Graph metadata resolves to your custom domain.
+4. Connect your custom domain (e.g. `chiraganshu.com`) under **Project Settings → Domains** in Vercel.
 
-## Learn More
+Or deploy directly from the terminal:
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+npx vercel
+```
