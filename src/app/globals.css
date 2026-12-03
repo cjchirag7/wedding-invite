@@ -1,26 +1,275 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --ivory: #FFF8EB;
+  --parchment: #F3E8D4;
+  --maroon: #711F2C;
+  --burgundy: #4A1520;
+  --gold: #B38A45;
+  --saffron: #D59A48;
+  --peach: #E8B9A1;
+  --foliage: #78856A;
+  --ink: #2E1519;
+  --ink-muted: #5E4044;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-ivory: var(--ivory);
+  --color-parchment: var(--parchment);
+  --color-maroon: var(--maroon);
+  --color-burgundy: var(--burgundy);
+  --color-gold: var(--gold);
+  --color-saffron: var(--saffron);
+  --color-peach: var(--peach);
+  --color-foliage: var(--foliage);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+
+  --font-display: var(--font-cinzel), Georgia, serif;
+  --font-editorial: var(--font-playfair), Georgia, serif;
+  --font-serif: var(--font-cormorant), Georgia, serif;
+  --font-devanagari: var(--font-noto-devanagari), var(--font-mukta), serif;
+  --font-devanagari-sans: var(--font-mukta), var(--font-noto-devanagari), sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background-color: var(--ivory);
+  color: var(--ink);
+  font-size: 100%;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--ivory);
+  color: var(--ink);
+  font-family: var(--font-cormorant), var(--font-mukta), Georgia, serif;
+  line-height: 1.6;
+  overflow-wrap: break-word;
+  padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
+}
+
+/* Visually stable mixed English + Devanagari typography */
+.bilingual-block {
+  font-size-adjust: from-font;
+}
+
+@supports not (font-size-adjust: from-font) {
+  .bilingual-block [lang="hi"] {
+    line-height: 1.8;
+    font-size: 0.96em;
+  }
+}
+
+.font-hi {
+  font-family: var(--font-noto-devanagari), var(--font-mukta), serif;
+  line-height: 1.75;
+  letter-spacing: 0.01em;
+}
+
+.font-hi-ui {
+  font-family: var(--font-mukta), var(--font-noto-devanagari), sans-serif;
+  line-height: 1.6;
+}
+
+.heading-balance {
+  text-wrap: balance;
+}
+
+.prose-pretty {
+  text-wrap: pretty;
+}
+
+/* Handmade warm parchment & velvet surfaces */
+.surface-parchment {
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(255, 248, 235, 0.95) 0%, rgba(243, 232, 212, 0.88) 70%, rgba(235, 219, 191, 0.92) 100%);
+}
+
+.surface-velvet-cover {
+  background:
+    radial-gradient(circle at 22% 18%, rgba(145, 45, 62, 0.42) 0%, transparent 55%),
+    radial-gradient(circle at 82% 84%, rgba(44, 10, 17, 0.65) 0%, transparent 60%),
+    linear-gradient(145deg, #6A1C29 0%, #561622 45%, #42101A 100%);
+}
+
+.surface-velvet-inside {
+  background:
+    radial-gradient(circle at 50% 40%, rgba(113, 31, 44, 0.35) 0%, transparent 70%),
+    linear-gradient(135deg, #4E1521 0%, #3E0F19 100%);
+}
+
+/* Antique metallic gold text gradient */
+.text-gold-foil {
+  background: linear-gradient(
+    135deg,
+    #F1D79B 0%,
+    #D59A48 32%,
+    #FFF0C2 50%,
+    #B38A45 72%,
+    #E7C37B 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Subtle architectural jali background pattern */
+.pattern-jali {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23B38A45' stroke-opacity='0.11' stroke-width='0.8'%3E%3Cpath d='M32 4 L60 32 L32 60 L4 32 Z'/%3E%3Cpath d='M32 14 L50 32 L32 50 L14 32 Z'/%3E%3Ccircle cx='32' cy='32' r='6'/%3E%3Cpath d='M0 0 L14 14 M64 0 L50 14 M0 64 L14 50 M64 64 L50 50'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 64px 64px;
+}
+
+/* Subtle embossed lotus motif for velvet book cover */
+.pattern-velvet-emboss {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23D59A48' stroke-opacity='0.09' stroke-width='0.75'%3E%3Cpath d='M28 6 C33 16 38 22 50 28 C38 34 33 40 28 50 C23 40 18 34 6 28 C18 22 23 16 28 6 Z'/%3E%3Ccircle cx='28' cy='28' r='3'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 56px 56px;
+}
+
+/* 3D Book Perspective Utilities */
+.book-stage {
+  perspective: 2200px;
+  perspective-origin: 50% 48%;
+}
+
+.book-preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.book-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.book-face-back {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform: rotateY(180deg);
+}
+
+/* Compositor-only petal drift & gentle animations — opt-in for no-preference */
+@keyframes petal-drift {
+  0% {
+    transform: translate3d(0, -8vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.72;
+  }
+  50% {
+    transform: translate3d(var(--petal-sway, 28px), 48vh, 0) rotate(165deg);
+    opacity: 0.65;
+  }
+  88% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translate3d(calc(var(--petal-sway, 28px) * -0.6), 104vh, 0) rotate(330deg);
+    opacity: 0;
+  }
+}
+
+@keyframes gentle-shimmer {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.03);
+  }
+}
+
+@keyframes bell-sway {
+  0%,
+  100% {
+    transform: rotate(-2.2deg);
+  }
+  50% {
+    transform: rotate(2.2deg);
+  }
+}
+
+.petal-animate {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .petal-animate {
+    animation-name: petal-drift;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+    will-change: transform, opacity;
+  }
+
+  .petal-paused {
+    animation-play-state: paused;
+    opacity: 0;
+  }
+
+  .shimmer-gentle {
+    animation: gentle-shimmer 4.2s ease-in-out infinite;
+  }
+
+  .bell-gentle {
+    transform-origin: 50% 0%;
+    animation: bell-sway 5.8s ease-in-out infinite;
+  }
+}
+
+/* Respect user focus visibility across ivory and maroon surfaces */
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+section[id],
+footer[id] {
+  scroll-margin-top: 5rem;
+}
+
+/* Native <dialog> modal backdrop & scroll containment */
+dialog.temple-dialog:modal {
+  overscroll-behavior: contain;
+  margin: auto;
+  max-width: min(94vw, 48rem);
+  max-height: min(90dvh, 48rem);
+  padding: 0;
+  border: none;
+  background: transparent;
+  overflow: visible;
+}
+
+dialog.temple-dialog::backdrop {
+  background: rgba(46, 21, 25, 0.56);
+  backdrop-filter: blur(4px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Native <details> smooth disclosure animation (progressive enhancement) */
+details.temple-details > summary {
+  list-style: none;
+}
+
+details.temple-details > summary::-webkit-details-marker {
+  display: none;
+}
+
+details.temple-details::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+
+details.temple-details:not([open])::details-content {
+  block-size: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  details.temple-details::details-content {
+    transition: block-size, content-visibility, display;
+    transition-duration: 0.3s;
+    transition-timing-function: ease-in-out;
+    transition-behavior: allow-discrete;
+  }
 }
